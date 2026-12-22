@@ -30,7 +30,8 @@ classifiers = [
 ]
 dependencies = [
     "ovos-plugin-manager>=2.1.0",
-    "SpeechRecognition>=3.8.1",
+    "ovos-config>=0.0.12,<4.0.0",
+    "ovos-utils>=0.7.0,<1.0.0",
     "sounddevice"
 ]
 
