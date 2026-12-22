@@ -17,10 +17,18 @@ from dataclasses import dataclass, field
 from queue import Empty, Full, Queue
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-import sounddevice as sd
 from ovos_config import Configuration
 from ovos_plugin_manager.templates.microphone import Microphone
 from ovos_utils.log import LOG
+
+# sounddevice initialises PortAudio when it is imported, so a missing library or
+# an unreachable PulseAudio server raises here.
+try:
+    import sounddevice as sd
+    _sd_error = None
+except Exception as e:
+    sd = None
+    _sd_error = e
 
 try:
     import audioop
@@ -68,13 +76,20 @@ class SoundDeviceMicrophone(Microphone):
 
     _queue: Queue[Optional[bytes]] = field(init=False, repr=False)
     _chunk_buffer: bytearray = field(init=False, repr=False)
-    stream: Optional[sd.RawInputStream] = field(default=None, init=False, repr=False)
+    stream: Optional["sd.RawInputStream"] = field(default=None, init=False, repr=False)
     _capture_sample_rate: int = field(default=0, init=False, repr=False)
     _capture_channels: int = field(default=0, init=False, repr=False)
     _ratecv_state: Any = field(default=None, init=False, repr=False)
     _resample_tail: Optional[int] = field(default=None, init=False, repr=False)
 
     def __post_init__(self):
+        if sd is None:
+            raise RuntimeError(
+                f"sounddevice cannot start PortAudio: {_sd_error}. "
+                "Install the PortAudio library (libportaudio2 on Debian and Ubuntu). "
+                "If the error names PulseAudio, start a PulseAudio server for the "
+                "user that runs the listener, then restart the listener."
+            ) from _sd_error
         queue_size = max(1, int(self.queue_maxsize))
         self._queue = Queue(maxsize=queue_size)
         self._chunk_buffer = bytearray()
