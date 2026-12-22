@@ -21,15 +21,6 @@ from ovos_config import Configuration
 from ovos_plugin_manager.templates.microphone import Microphone
 from ovos_utils.log import LOG
 
-# sounddevice initialises PortAudio when it is imported, so a missing library or
-# an unreachable PulseAudio server raises here.
-try:
-    import sounddevice as sd
-    _sd_error = None
-except Exception as e:
-    sd = None
-    _sd_error = e
-
 try:
     import audioop
 except ImportError:
@@ -37,6 +28,32 @@ except ImportError:
 
 
 DeviceRef = Union[str, int, None]
+
+
+def _load_sounddevice():
+    """Return the sounddevice module.
+
+    Its import initialises PortAudio, so a missing library or an unreachable
+    PulseAudio server raises. Python runs a failed import again on the next call.
+    """
+    global sd
+    try:
+        import sounddevice as sd
+    except Exception as e:
+        raise RuntimeError(
+            f"sounddevice cannot start PortAudio: {e}. "
+            "Install the PortAudio library (libportaudio2 on Debian and Ubuntu). "
+            "If the error names PulseAudio, start a PulseAudio server for the "
+            "user that runs the listener, then restart the listener."
+        ) from e
+    return sd
+
+
+try:
+    _load_sounddevice()
+except RuntimeError as e:
+    # The class must stay importable: the microphone raises the error when it is created.
+    LOG.debug(e)
 
 
 def _default_device() -> DeviceRef:
@@ -83,13 +100,7 @@ class SoundDeviceMicrophone(Microphone):
     _resample_tail: Optional[int] = field(default=None, init=False, repr=False)
 
     def __post_init__(self):
-        if sd is None:
-            raise RuntimeError(
-                f"sounddevice cannot start PortAudio: {_sd_error}. "
-                "Install the PortAudio library (libportaudio2 on Debian and Ubuntu). "
-                "If the error names PulseAudio, start a PulseAudio server for the "
-                "user that runs the listener, then restart the listener."
-            ) from _sd_error
+        _load_sounddevice()
         queue_size = max(1, int(self.queue_maxsize))
         self._queue = Queue(maxsize=queue_size)
         self._chunk_buffer = bytearray()
@@ -129,7 +140,7 @@ class SoundDeviceMicrophone(Microphone):
     @staticmethod
     def list_input_devices() -> List[Tuple[int, Dict[str, Any]]]:
         devices = []
-        for index, device in enumerate(sd.query_devices()):
+        for index, device in enumerate(_load_sounddevice().query_devices()):
             if device["max_input_channels"] > 0:
                 devices.append((index, device))
         return devices

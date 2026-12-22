@@ -78,6 +78,8 @@ The plugin raises `sounddevice cannot start PortAudio` in two cases:
 - The PortAudio library is not installed. On Debian and Ubuntu, install `libportaudio2`.
 - The library cannot connect to a PulseAudio server. On Ubuntu 26.04, `libportaudio2` needs a server even if you use an ALSA device. Start a PulseAudio server for the user that runs the listener, or use `ovos-microphone-plugin-alsa`.
 
+The plugin tries PortAudio again each time a microphone is created or `list_input_devices()` is called. After you correct the cause, restart the listener so that it creates the microphone again.
+
 ## Related projects
 
 - [OpenVoiceOS/ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager) — loads and manages this plugin.
