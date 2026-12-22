@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.5a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.4a1...0.0.5a1)
+
+**Merged pull requests:**
+
+- fix: name the PortAudio cause when the microphone cannot start [\#26](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/26) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.4a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.3a9...0.0.4a1)
