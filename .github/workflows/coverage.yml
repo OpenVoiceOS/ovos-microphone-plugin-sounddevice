@@ -15,4 +15,6 @@ jobs:
       test_path: 'test'
       install_extras: '.[test]'
       min_coverage: 0
-      system_deps: 'libportaudio2'
+      # libportaudio2 on Ubuntu 26.04 cannot initialise without a PulseAudio server.
+      system_deps: 'libportaudio2 pulseaudio'
+      pre_test_command: 'pulseaudio --start --exit-idle-time=-1'
