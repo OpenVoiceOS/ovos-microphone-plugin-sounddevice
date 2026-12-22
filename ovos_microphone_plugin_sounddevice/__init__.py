@@ -17,7 +17,6 @@ from dataclasses import dataclass, field
 from queue import Empty, Full, Queue
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-import sounddevice as sd
 from ovos_config import Configuration
 from ovos_plugin_manager.templates.microphone import Microphone
 from ovos_utils.log import LOG
@@ -29,6 +28,32 @@ except ImportError:
 
 
 DeviceRef = Union[str, int, None]
+
+
+def _load_sounddevice():
+    """Return the sounddevice module.
+
+    Its import initialises PortAudio, so a missing library or an unreachable
+    PulseAudio server raises. Python runs a failed import again on the next call.
+    """
+    global sd
+    try:
+        import sounddevice as sd
+    except Exception as e:
+        raise RuntimeError(
+            f"sounddevice cannot start PortAudio: {e}. "
+            "Install the PortAudio library (libportaudio2 on Debian and Ubuntu). "
+            "If the error names PulseAudio, start a PulseAudio server for the "
+            "user that runs the listener, then restart the listener."
+        ) from e
+    return sd
+
+
+try:
+    _load_sounddevice()
+except RuntimeError as e:
+    # The class must stay importable: the microphone raises the error when it is created.
+    LOG.debug(e)
 
 
 def _default_device() -> DeviceRef:
@@ -68,13 +93,14 @@ class SoundDeviceMicrophone(Microphone):
 
     _queue: Queue[Optional[bytes]] = field(init=False, repr=False)
     _chunk_buffer: bytearray = field(init=False, repr=False)
-    stream: Optional[sd.RawInputStream] = field(default=None, init=False, repr=False)
+    stream: Optional["sd.RawInputStream"] = field(default=None, init=False, repr=False)
     _capture_sample_rate: int = field(default=0, init=False, repr=False)
     _capture_channels: int = field(default=0, init=False, repr=False)
     _ratecv_state: Any = field(default=None, init=False, repr=False)
     _resample_tail: Optional[int] = field(default=None, init=False, repr=False)
 
     def __post_init__(self):
+        _load_sounddevice()
         queue_size = max(1, int(self.queue_maxsize))
         self._queue = Queue(maxsize=queue_size)
         self._chunk_buffer = bytearray()
@@ -114,7 +140,7 @@ class SoundDeviceMicrophone(Microphone):
     @staticmethod
     def list_input_devices() -> List[Tuple[int, Dict[str, Any]]]:
         devices = []
-        for index, device in enumerate(sd.query_devices()):
+        for index, device in enumerate(_load_sounddevice().query_devices()):
             if device["max_input_channels"] > 0:
                 devices.append((index, device))
         return devices
