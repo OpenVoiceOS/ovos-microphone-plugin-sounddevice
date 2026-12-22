@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.4a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.3a9...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: allow ovos-plugin-manager 3.x [\#22](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/22) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a9](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.3a9) (2026-07-31)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.3a8...0.0.3a9)
