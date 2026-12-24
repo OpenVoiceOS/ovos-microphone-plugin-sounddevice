@@ -25,7 +25,7 @@ At the start of the capture, the plugin makes a list of stream settings. It uses
 
 1. The sample rate: `sample_rate`, then the default rate of the device.
 2. The block size: `blocksize`, then `0`.
-3. The latency: `latency`, then `"high"`, then the PortAudio default.
+3. The latency: `latency`, then `"high"`, then the default of python-sounddevice, which is also `"high"`.
 
 `auto_sample_rate_fallback` and `auto_latency_fallback` control the extra rate and latency values. When PortAudio rejects all settings, the start of the capture fails with the last error.
 
@@ -43,7 +43,7 @@ The plugin converts the audio to the format that the [configuration](configurati
 - **Sample rate.** When the stream rate is not `sample_rate`, the plugin resamples the audio. It uses the `audioop` module of Python.
 - **Gain.** The plugin multiplies each sample by `multiplier`.
 
-Python 3.13 and higher does not include the `audioop` module. Without that module, the plugin resamples only 16-bit mono audio, with linear interpolation. It does not resample other formats, and it logs a warning.
+Python 3.13 and higher does not include the `audioop` module. Without that module, the plugin resamples only 16-bit mono audio, with linear interpolation. It does not resample other formats, and it logs a warning. Without that module, the gain works only for a `sample_width` of 1, 2 or 4.
 
 ## Chunks and the queue
 

@@ -45,7 +45,7 @@ ovos-plugin-manager gives each key of the block to the plugin. A key that is not
 | `coreaudio_fail_if_conversion_required` | `false` | macOS only. The `fail_if_conversion_required` of `CoreAudioSettings`. |
 | `auto_sample_rate_fallback` | `true` | Also try the default sample rate of the device. |
 | `auto_channel_fallback` | `true` | Use fewer channels when the device has fewer than `sample_channels`. |
-| `auto_latency_fallback` | `true` | When `latency` is a string, also try `"high"` and the PortAudio default. |
+| `auto_latency_fallback` | `true` | When `latency` is a string, also try `"high"` and the default of python-sounddevice. |
 
 ## Audio format keys
 

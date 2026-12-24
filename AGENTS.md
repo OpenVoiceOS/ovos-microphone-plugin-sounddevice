@@ -36,7 +36,7 @@ python3 docs/check_examples.py
 - A full queue drops the oldest chunk.
 - A Core Audio device gets `CoreAudioSettings`.
 - When the device rejects `sample_rate`, the stream uses the default rate of the device.
-- The gain gives the same result with and without `audioop`.
+- For 16-bit audio, the plugin applies the gain with and without `audioop`.
 
 ## Conventions
 
