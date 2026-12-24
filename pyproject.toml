@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos_microphone_plugin_sounddevice"
+dynamic = ["version"]
+description = "A sounddevice microphone implementation for OVOS"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Gaëtan Trellu (goldyfruit)", email = "gaetan.trellu@gmail.com"}
+]
+keywords = ["ovos", "plugin", "listener", "microphone", "sounddevice"]
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Text Processing :: Linguistic",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "ovos-plugin-manager>=2.1.0",
+    "ovos-config>=0.0.12,<4.0.0",
+    "ovos-utils>=0.7.0,<1.0.0",
+    "sounddevice"
+]
+
+[project.urls]
+Homepage = "https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice"
+
+[project.entry-points."opm.microphone"]
+"ovos-microphone-plugin-sounddevice" = "ovos_microphone_plugin_sounddevice:SoundDeviceMicrophone"
+
+[tool.setuptools.dynamic]
+version = {attr = "ovos_microphone_plugin_sounddevice.version.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ovos_microphone_plugin_sounddevice*"]

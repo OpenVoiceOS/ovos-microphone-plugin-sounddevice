@@ -1,20 +1,84 @@
 # Changelog
 
-## [0.0.2a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.2a1) (2025-11-04)
+## [0.0.6a2](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.6a2) (2026-12-24)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/V0.0.1...0.0.2a1)
-
-**Fixed bugs:**
-
-- When microphone got disconnected [\#4](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/issues/4)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.6a1...0.0.6a2)
 
 **Merged pull requests:**
 
-- Update ovos-plugin-manager version constraint [\#7](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/7) ([JarbasAl](https://github.com/JarbasAl))
+- docs: rewrite the README and add a docs folder [\#29](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/29) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
-## [V0.0.1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/V0.0.1) (2025-06-08)
+## [0.0.6a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.6a1) (2026-12-22)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.1...V0.0.1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.5a1...0.0.6a1)
+
+**Merged pull requests:**
+
+- fix: drop the unused SpeechRecognition dependency [\#27](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/27) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.5a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.5a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.4a1...0.0.5a1)
+
+**Merged pull requests:**
+
+- fix: name the PortAudio cause when the microphone cannot start [\#26](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/26) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.4a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.4a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.3a9...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: allow ovos-plugin-manager 3.x [\#22](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/22) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.3a9](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.3a9) (2026-07-31)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.3a8...0.0.3a9)
+
+**Merged pull requests:**
+
+- docs: rewrite README in Simplified Technical English [\#21](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/21) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.0.3a8](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.3a8) (2026-06-16)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.3a4...0.0.3a8)
+
+**Merged pull requests:**
+
+- chore: add missing shared CI workflows [\#20](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/20) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.0.3a4](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.3a4) (2026-02-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.3a3...0.0.3a4)
+
+## [0.0.3a3](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.3a3) (2026-02-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.3a2...0.0.3a3)
+
+**Implemented enhancements:**
+
+- Using AI to refactor the code [\#16](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/16) ([goldyfruit](https://github.com/goldyfruit))
+
+## [0.0.3a2](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.3a2) (2025-12-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.3a1...0.0.3a2)
+
+**Merged pull requests:**
+
+- chore\(deps\): update dependency python to 3.14 [\#9](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/9) ([renovate[bot]](https://github.com/apps/renovate))
+
+## [0.0.3a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.3a1) (2025-12-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/V0.0.2...0.0.3a1)
+
+**Merged pull requests:**
+
+- chore: Configure Renovate [\#8](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/8) ([renovate[bot]](https://github.com/apps/renovate))
+
+## [V0.0.2](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/V0.0.2) (2025-11-04)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.2...V0.0.2)
 
 
 
