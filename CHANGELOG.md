@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.6a2](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.6a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.6a1...0.0.6a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#29](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/pull/29) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.6a1](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/tree/0.0.6a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/compare/0.0.5a1...0.0.6a1)
