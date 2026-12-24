@@ -18,7 +18,7 @@ for index, device in SoundDeviceMicrophone.list_input_devices():
     print(index, device["name"])
 ```
 
-To test a value for the `device` key, call `find_input_device`. It returns a device index. It returns `None` for the default device, and also when no device matches.
+To test a name or a pattern for the `device` key, call `find_input_device`. It returns a device index. It returns `None` for the default device, and also when no device matches. It returns an index as it is, without a check that the device exists.
 
 ```python
 from ovos_microphone_plugin_sounddevice import SoundDeviceMicrophone

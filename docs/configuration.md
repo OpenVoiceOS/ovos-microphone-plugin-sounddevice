@@ -68,7 +68,7 @@ These keys come from the `Microphone` class of ovos-plugin-manager. They set the
 | `"Built-in"` | The first input device with that text in its name. |
 | `"regex:^MacBook.*Microphone"` | The first input device whose name matches the pattern, without regard to case. |
 
-The plugin tries an exact name first, then a part of a name, then a regular expression. The `regex:` prefix is optional. When no input device matches, the plugin logs a warning and uses the default input device.
+The plugin uses an index as it is. An index that is not an input device makes the start of the capture fail. For a name or a pattern, the plugin tries an exact name first, then a part of a name, then a regular expression. The `regex:` prefix is optional. When no input device matches the name or the pattern, the plugin logs a warning and uses the default input device.
 
 To see the names and indexes of the input devices, see [Use from Python](python.md).
 
